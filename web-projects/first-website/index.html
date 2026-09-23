@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <link href="styles/style.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width" />
+    <title>My test page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vampiro+One&display=swap"
+      rel="stylesheet"
+    />
+    <script async src="scripts/main.js"></script>
+  </head>
+  <body>
+    <!-- 4 heading levels: -->
+    <h1>My main title</h1>
+    <h2>My top level heading</h2>
+    <h3>My subheading</h3>
+    <h4>My sub-subheading</h4>
+    <img src="images/images.jpeg" alt="Photo of a buffet" />
+    <p>This is a single paragraph</p>
+    <form method="get">
+      <label>
+        nickname:
+        <input
+          name="nickname"
+          minlength="5"
+          maxlength="10"
+          autocomplete="name"
+        />
+      </label>
+      <button>Save</button>
+    </form>
+    <label for="due">Due Date:</label>
+
+    <input
+      type="date"
+      id="due"
+      name="due-date"
+      value="2026-09-22"
+      min="2026-09-01"
+      max="2026-09-31"
+    />
+    <label for="due-select">Choose an option:</label>
+
+    <select id="due-select">
+      <option value="">--Please choose an option--</option>
+      <option value="dog">Don't turn in</option>
+      <option value="cat">Turn in late</option>
+      <option value="hamster">Turn in on-time</option>
+    </select>
+    <label for="grade">Grade on due assignment:</label>
+
+    <meter
+      id="grade"
+      min="0"
+      max="100"
+      low="33"
+      high="66"
+      optimum="80"
+      value="73"
+    >
+      at 50/100
+    </meter>
+
+    <p>At Dickinson, we're a community of</p>
+
+    <ul>
+      <li>students</li>
+      <li>teachers</li>
+      <li>learners</li>
+    </ul>
+
+    <p>working together…</p>
+    <table>
+      <tr>
+        <th>HW <span class="highlight">Assignment</span></th>
+        <th>Due Date</th>
+        <th>Turned in?</th>
+      </tr>
+      <tr class="toprow">
+        <td>HW 1</td>
+        <td>9/15</td>
+        <td>Y</td>
+      </tr>
+      <tr class="bot">
+        <td>HW 2</td>
+        <td>9/20</td>
+        <td>Y</td>
+      </tr>
+      <tr class="top">
+        <td id="hw3">HW 3</td>
+        <td>9/25</td>
+        <td>N</td>
+      </tr>
+      <tr class="botrow">
+        <td>HW 4</td>
+        <td>9/30</td>
+        <td>N</td>
+      </tr>
+    </table>
+    <a href="https://www.dickinson.edu/">Dickinson Website</a>
+    <button>Change user</button>
+  </body>
+</html>
