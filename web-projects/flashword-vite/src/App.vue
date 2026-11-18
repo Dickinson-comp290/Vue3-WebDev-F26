@@ -32,6 +32,7 @@ export default {
       ],
       correctCount: 0,
       completed: false,
+      resetCount: 0,
     };
   },
   computed: {
@@ -51,6 +52,11 @@ export default {
     incrementCorrectCount() {
       this.correctCount++;
     },
+    resetGame() {
+      this.correctCount = 0;
+      this.completed = false;
+      this.resetCount++;
+    },
   },
 };
 </script>
@@ -66,10 +72,14 @@ export default {
       You have answered {{ correctCount }} out of {{ wordCount }}
     </p>
 
+    <button type="button" v-on:click="resetGame" data-cy="reset-button">
+      Reset Game
+    </button>
+
     <div id="cards">
       <WordCard
         v-for="word in shuffledWords"
-        v-bind:key="word.word_a"
+        v-bind:key="word.word_a + '-' + resetCount"
         v-bind:word="word"
         v-on:incrementCorrectCount="incrementCorrectCount"
         v-bind:data-cy="word.word_a + '-card'"

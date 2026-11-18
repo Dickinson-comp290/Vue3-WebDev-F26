@@ -6,7 +6,8 @@ describe('FlashWord Tests', () => {
     // Get the header and check its contents.
     cy.get('[data-cy="app-header"]').should('contain', 'FlashWord');
 
-    cy.get('p').should('contain', 'You have answered 0 out of 3');
+    cy.get('p').should('contain', '0', '3');
+    cy.get('#completed').should('not.exist');
   });
 
   it('Check word cards', () => {
@@ -55,5 +56,85 @@ describe('FlashWord Tests', () => {
       .find('[data-cy="translation"]')
       .should('be.visible')
       .should('have.value', '');
+  });
+  it('Check text field', () => {
+    cy.visit('http://localhost:5173/');
+    cy.get('.card')
+      .first()
+      .find('input[type=text]')
+      .type('hello')
+      .should('have.value', 'hello');
+  });
+
+  it('shows the card as correct when the answer is correct', () => {
+    cy.visit('http://localhost:5173/');
+
+    cy.get('[data-cy="hola-card"]')
+      .find('[data-cy="translation"]')
+      .type('hello{enter}');
+
+    cy.get('[data-cy="hola-card"]')
+      .should('have.class', 'correct')
+      .find('[data-cy="translation"]')
+      .should('not.exist');
+    cy.get('[data-cy="hola-card"]')
+      .find('.correctAnswer')
+      .should('contain', 'hello');
+  });
+
+  it('shows the completed message when all words are answered correctly', () => {
+    cy.visit('http://localhost:5173/');
+
+    cy.get('[data-cy="hola-card"]')
+      .find('[data-cy="translation"]')
+      .type('hello{enter}');
+    cy.get('[data-cy="uno-card"]')
+      .find('[data-cy="translation"]')
+      .type('one{enter}');
+    cy.get('[data-cy="gris-card"]')
+      .find('[data-cy="translation"]')
+      .type('grey{enter}');
+
+    cy.get('#completed')
+      .should('be.visible')
+      .and('contain', 'Great work, you have completed all the words!');
+    cy.get('#correctCount').should('not.exist');
+  });
+
+  it('resets the game when the reset button is clicked', () => {
+    cy.visit('http://localhost:5173/');
+
+    cy.get('[data-cy="hola-card"]')
+      .find('[data-cy="translation"]')
+      .type('hello{enter}');
+    cy.get('[data-cy="uno-card"]')
+      .find('[data-cy="translation"]')
+      .type('one{enter}');
+    cy.get('[data-cy="gris-card"]')
+      .find('[data-cy="translation"]')
+      .type('grey{enter}');
+
+    cy.get('#completed').should('be.visible');
+    cy.get('[data-cy="reset-button"]').click();
+
+    cy.get('#completed').should('not.exist');
+    cy.get('#correctCount')
+      .should('be.visible')
+      .and('contain', 'You have answered 0 out of 3');
+    cy.get('[data-cy="hola-card"]')
+      .should('not.have.class', 'correct')
+      .find('[data-cy="translation"]')
+      .should('be.visible')
+      .and('have.value', '');
+    cy.get('[data-cy="uno-card"]')
+      .should('not.have.class', 'correct')
+      .find('[data-cy="translation"]')
+      .should('be.visible')
+      .and('have.value', '');
+    cy.get('[data-cy="gris-card"]')
+      .should('not.have.class', 'correct')
+      .find('[data-cy="translation"]')
+      .should('be.visible')
+      .and('have.value', '');
   });
 });
