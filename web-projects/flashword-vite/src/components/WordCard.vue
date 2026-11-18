@@ -12,12 +12,13 @@ export default {
     return {
       correct: false,
       answer: '',
+      showHint: false,
     };
   },
   methods: {
     checkAnswer() {
       // When referencing props, prefix with the `this` keyword
-      this.correct = this.word.word_b == this.answer;
+      this.correct = this.word.word_english == this.answer;
 
       if (this.correct) {
         // Emit the custom event `incrementCorrectCount` to the parent component that is utilizing this component
@@ -30,13 +31,17 @@ export default {
 
 <template>
   <div class="card" v-bind:class="{ correct: correct }">
-    <p class="word">{{ word.word_a }}</p>
+    <p class="word">{{ word.word_spanish }}</p>
     <input
       v-if="!correct"
       type="text"
       v-model="answer"
       v-on:keyup.enter="checkAnswer()"
     />
+
+    <input v-if="!correct" type="checkbox" v-model="showHint" />
+    <label v-if="!correct">Show Hint</label>
+    <p v-if="showHint">{{ word.hint }}</p>
 
     <p v-else class="correctAnswer">{{ answer }}</p>
   </div>

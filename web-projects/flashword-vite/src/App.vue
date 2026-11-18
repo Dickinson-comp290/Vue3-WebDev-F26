@@ -1,31 +1,26 @@
 <script>
 import WordCard from './components/WordCard.vue';
+import ScoreLine from './components/ScoreLine.vue';
 
 export default {
-  components: { WordCard },
+  components: { ScoreLine, WordCard },
   data() {
     return {
       words: [
         {
-          word_a: 'hola',
-          word_b: 'hello',
+          word_spanish: 'hola',
+          word_english: 'hello',
           hint: 'greeting',
-          answer: '',
-          correct: false,
         },
         {
-          word_a: 'uno',
-          word_b: 'one',
+          word_spanish: 'uno',
+          word_english: 'one',
           hint: 'number',
-          answer: '',
-          correct: false,
         },
         {
-          word_a: 'gris',
-          word_b: 'grey',
+          word_spanish: 'gris',
+          word_english: 'grey',
           hint: 'color',
-          answer: '',
-          correct: false,
         },
       ],
       correctCount: 0,
@@ -57,17 +52,16 @@ export default {
   <div id="app" v-cloak>
     <h1>FlashWord</h1>
 
-    <p v-if="completed" id="completed">
-      Great work, you have completed all the words!
-    </p>
-    <p v-else id="correctCount">
-      You have answered {{ correctCount }} out of {{ wordCount }}
-    </p>
+    <ScoreLine
+      v-bind:correct-count="correctCount"
+      v-bind:word-count="wordCount"
+      v-bind:completed="completed"
+    ></ScoreLine>
 
     <div id="cards">
       <WordCard
         v-for="word in shuffledWords"
-        v-bind:key="word.word_a"
+        v-bind:key="word.word_spanish"
         v-bind:word="word"
         v-on:incrementCorrectCount="incrementCorrectCount"
       ></WordCard>
@@ -126,20 +120,5 @@ input[type='text'] {
 .correct {
   color: #0f5132;
   background-color: #d1e7dd;
-}
-
-#correctCount {
-  font-size: 20px;
-  margin: 10px;
-  font-weight: bold;
-  padding: 10px;
-}
-
-#completed {
-  font-size: 20px;
-  font-weight: bold;
-  color: #0f5132;
-  padding: 10px;
-  margin: 10px;
 }
 </style>
