@@ -29,6 +29,10 @@
       [v-cloak] {
         display: none;
       }
+
+      .error {
+        background-color: lightpink;
+      }
     </style>
   </head>
 
@@ -49,7 +53,7 @@
         id="translation-input"
         v-model="answer"
         placeholder="Enter translation"
-        v-bind:style="{'background-color' : inputBackgroundColor}"
+        v-bind:class="checkHasError"
       />
 
       <p v-show="answer != ''">You answered: {{ answer }}</p>
@@ -60,8 +64,13 @@
       <p v-show="showFeedback && !correct" class="incorrect">
         Sorry, please try again.
       </p>
-
-      <button v-on:click="reset()">Reset</button>
+      <img
+        v-show="showBadge"
+        src="badge.png"
+        alt="80 percent correct badge"
+        width="200"
+      />
+      <button v-show="answer != ''" v-on:click="reset()">Reset</button>
     </div>
   </body>
 </html>
