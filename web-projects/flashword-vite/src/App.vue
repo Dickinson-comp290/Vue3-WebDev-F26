@@ -9,6 +9,7 @@ export default {
           hint: 'greeting',
           answer: '',
           correct: false,
+          showHint: false,
         },
         {
           word_a: 'uno',
@@ -16,6 +17,7 @@ export default {
           hint: 'number',
           answer: '',
           correct: false,
+          showHint: false,
         },
         {
           word_a: 'gris',
@@ -23,9 +25,9 @@ export default {
           hint: 'color',
           answer: '',
           correct: false,
+          showHint: false,
         },
       ],
-      correctCount: 0,
       completed: false,
     };
   },
@@ -35,6 +37,9 @@ export default {
     },
     wordCount() {
       return this.words.length;
+    },
+    correctCount() {
+      return this.words.filter((word) => word.correct).length;
     },
   },
   watch: {
@@ -76,6 +81,10 @@ export default {
         v-model="word.answer"
         v-on:keyup.enter="checkAnswer(word)"
       />
+      <input v-if="!word.correct" type="checkbox" v-model="word.showHint" />
+      <label v-if="!word.correct">Show Hint</label>
+      <p v-if="word.showHint && !word.correct">{{ word.hint }}</p>
+
       <p v-else class="correctAnswer">{{ word.answer }}</p>
     </div>
   </div>
